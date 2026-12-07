@@ -41,10 +41,6 @@
         "command": "workbench.action.quickOpen",
         "when": "!inQuickOpen"
     },
-    { // cursor
-        "key": "shift+alt+i",
-        "command": "composerMode.agent"
-    },
     {
         "key": "ctrl+alt+p",
         "command": "-editor.action.codeAction",

@@ -128,7 +128,7 @@
 
     // workbench settings
     "workbench.editor.preferHistoryBasedLanguageDetection": true,
-    // cursor && window
+    // window
     "window.commandCenter": true,
     "window.customTitleBarVisibility": "auto",
     "workbench.editor.closeOnFileDelete": true,
@@ -141,7 +141,6 @@
     },
     "window.autoDetectColorScheme": true,
     "explorer.confirmDelete": false,
-    "cursor.composer.shouldChimeAfterChatFinishes": true,
     "explorer.confirmDragAndDrop": false,
     "docker.extension.enableComposeLanguageServer": false,
 
@@ -420,7 +419,6 @@
     },
     "git.blame.editorDecoration.enabled": false,
     "git.blame.statusBarItem.enabled": true,
-    "cursor.cpp.enablePartialAccepts": true,
     "window.newWindowProfile": "Default",
     "claudeCode.preferredLocation": "panel",
     "sourcecraft-code-assist.allowedCommands": [
@@ -439,7 +437,6 @@
     "chat.fontSize": 14,
     "update.mode": "silentlyApplyOnQuit",
     "workbench.preferredDarkColorTheme": "GitHub Dark",
-    "cursor.composer.usageSummaryDisplay": "always",
     "workbench.statusBar.visible": false,
     "jdk.maven.userSettings": "~/.m2/settings.xml",
 }

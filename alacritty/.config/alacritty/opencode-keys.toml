@@ -1,6 +1,6 @@
 # Key injects for opencode behind tmux (alacritty → tmux → opencode).
 #
-# Versions checked: tmux 3.8 · opencode v2.3.2 · alacritty 0.13.2
+# Versions checked: tmux 3.8 · opencode v2.6.4 · alacritty 0.17.0
 #
 # Why two strategies:
 #   CSI 27~  — modified combos Alacritty won't send distinctly; inject xterm form.

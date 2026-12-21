@@ -1,5 +1,5 @@
 [core]
-	editor = vim
+	editor = nvim
 	autocrlf = input
 [alias]
 	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)%an%Creset %C(cyan)<%ae>%Creset%n' --abbrev-commit
@@ -19,7 +19,7 @@
 	keepBackup = false
 	prompt = false
 [merge]
-	tool = vimdiff3
+	tool = nvimdiff3
 	conflictstyle = diff3
 [http]
 	sslVerify = false

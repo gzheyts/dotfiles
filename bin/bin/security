@@ -138,7 +138,7 @@ edit_encrypted() {
     fi
     
     # Edit file
-    ${EDITOR:-vim} "$temp_file"
+    ${EDITOR:-nvim} "$temp_file"
     
     # Re-encrypt
     if gpg --batch --yes -c -o "$input_file" "$temp_file"; then

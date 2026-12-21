@@ -63,7 +63,8 @@ fi
 
 PS1='[\u@\[\e[0;'$PS1_hostcolor'm\]\h\[\e[0m\] \w]\$ '
 export PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007\a" "${USER}" "${HOSTNAME%%.*}" "${PWD/#$HOME/~}"'
-export EDITOR=vim
+export EDITOR=nvim
+export VISUAL=nvim
 export GREP_COLOR='00;38;5;226'
 export MANPATH="${MANPATH}:${HOME}/.man"
 export MC_SKIN=xoria256.ini

@@ -56,9 +56,9 @@ _seq ()
     echo "$lower"
 }
 
-alias imc='sudo vim /usr/share/applications/mimeinfo.cache'
-alias ep='vim ~/.pacman_aliases'
-alias ea='vim ~/.bash_aliases'
+alias imc='sudo nvim /usr/share/applications/mimeinfo.cache'
+alias ep='nvim ~/.pacman_aliases'
+alias ea='nvim ~/.bash_aliases'
 
 alias svn='grc -c conf.cvs svn'
 alias mvn='grc -c conf.mvn mvn'

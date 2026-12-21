@@ -18,27 +18,26 @@ return {
     ---------------------------------------------------------------------------
     ---------------------------------------------------------------------------
     -- Colorschemes
-    -- Only the default (nordic, priority=1000) loads at startup. The rest are
+    -- Only the default (gruvbox-material, priority=1000) loads at startup. The rest are
     -- lazy-loaded when :colorscheme <name> is called. Switch with :colorscheme.
-    -- nordic.nvim chosen as default for its cold, calm palette that works well
-    -- in dark environments and long editing sessions.
+    -- gruvbox-material (sainnhe) chosen as default — pairs with gruvbox terminal palette.
     -- :help :colorscheme :help 'background'
-    -- Repos (example): https://github.com/AlexvZyl/nordic.nvim
+    -- Repos (example): https://github.com/sainnhe/gruvbox-material
     --                  https://github.com/folke/tokyonight.nvim
     ---------------------------------------------------------------------------
-    {
-        "AlexvZyl/nordic.nvim",
-        name = "nordic",
-        priority = 1000,
-        config = function()
-            vim.cmd.colorscheme("iceberg")
-        end,
-    },
+    { "AlexvZyl/nordic.nvim",          name = "nordic" },
     { "cocopon/iceberg.vim",            name = "iceberg" },
     { "folke/tokyonight.nvim",          name = "tokyonight" },
     { "catppuccin/nvim",                name = "catppuccin" },
     { "rebelot/kanagawa.nvim",          name = "kanagawa" },
-    { "sainnhe/gruvbox-material",       name = "gruvbox-material" },
+    {
+        "sainnhe/gruvbox-material",
+        name = "gruvbox-material",
+        priority = 1000,
+        config = function()
+            vim.cmd.colorscheme("gruvbox-material")
+        end,
+    },
     { "sainnhe/everforest",             name = "everforest" },
     { "sainnhe/sonokai",                name = "sonokai" },
     { "rose-pine/neovim",               name = "rose-pine" },

@@ -8,7 +8,7 @@ alias pacman='pacman --color always '
 
 alias r="ranger"
 alias fd='fdfind'
-alias v='vim'
+alias v='nvim'
 
 alias -g BG=" >/dev/null 2>&1 &"
 alias -g ERR=" 2>/dev/null "

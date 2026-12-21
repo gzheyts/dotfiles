@@ -1,15 +1,15 @@
 #!/bin/sh
 
 # config
-alias zsh-config="vim ~/.zshrc"
-alias xresources-config="vim ~/.Xresources"
-alias tmux-config="vim ~/.tmux.conf"
-alias vim-config="vim $XDG_CONFIG_HOME/vim/vimrc"
-alias ideavim-config="vim $XDG_CONFIG_HOME/ideavim/ideavimrc"
-alias vimperator-config="vim ~/.vimperatorrc"
-alias muttator-config="vim ~/.muttatorrc"
-alias i3-config="vim ~/.i3/config"
-alias xinit-config="vim ~/.xinitrc"
-alias psql-config="vim ~/.psqlrc"
+alias zsh-config="nvim ~/.zshrc"
+alias xresources-config="nvim ~/.Xresources"
+alias tmux-config="nvim ~/.tmux.conf"
+alias vim-config="nvim $XDG_CONFIG_HOME/vim/vimrc"
+alias ideavim-config="nvim $XDG_CONFIG_HOME/ideavim/ideavimrc"
+alias vimperator-config="nvim ~/.vimperatorrc"
+alias muttator-config="nvim ~/.muttatorrc"
+alias i3-config="nvim ~/.i3/config"
+alias xinit-config="nvim ~/.xinitrc"
+alias psql-config="nvim ~/.psqlrc"
 
 alias sz='source ~/.zshrc'

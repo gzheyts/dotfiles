@@ -7,5 +7,5 @@ alias och='opencode --help'
 alias ocd='opencode debug'
 alias ocs='opencode session'
 
-alias oc-config='vim ~/.config/opencode/opencode.jsonc'
-alias oc-config-cli='vim ~/.config/opencode/cli.json'
+alias oc-config='nvim ~/.config/opencode/opencode.jsonc'
+alias oc-config-cli='nvim ~/.config/opencode/cli.json'

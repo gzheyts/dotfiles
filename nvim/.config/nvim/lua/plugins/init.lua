@@ -22,6 +22,9 @@ return {
         "sainnhe/gruvbox-material",
         name = "gruvbox-material",
         priority = 1000,
+        init = function()
+            vim.g.gruvbox_material_comment_italics = false
+        end,
         config = function()
             vim.cmd.colorscheme("gruvbox-material")
         end,

@@ -14,22 +14,10 @@ local vim_data = os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/sh
 
 return {
     ---------------------------------------------------------------------------
-    -- Colorscheme
-    ---------------------------------------------------------------------------
-    ---------------------------------------------------------------------------
     -- Colorschemes
-    -- Only the default (gruvbox-material, priority=1000) loads at startup. The rest are
-    -- lazy-loaded when :colorscheme <name> is called. Switch with :colorscheme.
-    -- gruvbox-material (sainnhe) chosen as default — pairs with gruvbox terminal palette.
-    -- :help :colorscheme :help 'background'
-    -- Repos (example): https://github.com/sainnhe/gruvbox-material
-    --                  https://github.com/folke/tokyonight.nvim
     ---------------------------------------------------------------------------
-    { "AlexvZyl/nordic.nvim",          name = "nordic" },
-    { "cocopon/iceberg.vim",            name = "iceberg" },
     { "folke/tokyonight.nvim",          name = "tokyonight" },
     { "catppuccin/nvim",                name = "catppuccin" },
-    { "rebelot/kanagawa.nvim",          name = "kanagawa" },
     {
         "sainnhe/gruvbox-material",
         name = "gruvbox-material",
@@ -38,19 +26,6 @@ return {
             vim.cmd.colorscheme("gruvbox-material")
         end,
     },
-    { "sainnhe/everforest",             name = "everforest" },
-    { "sainnhe/sonokai",                name = "sonokai" },
-    { "rose-pine/neovim",               name = "rose-pine" },
-    { "shaunsingh/nord.nvim",           name = "nord" },
-    { "projekt0n/github-nvim-theme",    name = "github-theme" },
-    { "savq/melange-nvim",              name = "melange" },
-    { "ayu-theme/ayu-vim",              name = "ayu" },
-    { "srcery-colors/srcery-vim",       name = "srcery" },
-    { "tiagovla/tokyodark.nvim",        name = "tokyodark" },
-    { "haishanh/night-owl.vim",         name = "night-owl" },
-    { "ray-x/aurora",                   name = "aurora" },
-    { "rafamadriz/neon",                name = "neon" },
-    { "mellow-theme/mellow.nvim",        name = "mellow" },
 
     ---------------------------------------------------------------------------
     -- Treesitter

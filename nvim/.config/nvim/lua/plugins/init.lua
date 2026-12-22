@@ -442,7 +442,7 @@ return {
                 ---------------------------------------------------------------------------
                 {
                     "christoomey/vim-tmux-navigator",
-                    lazy = false, -- must load at startup for seamless pane navigation
+                    lazy = false,
                     init = function()
                         vim.g.tmux_navigator_no_mappings = 1
                     end,
@@ -649,5 +649,54 @@ return {
                             },
                         })
                     end,
+                },
+
+                ---------------------------------------------------------------------------
+                -- Formatter (auto-format on save)
+                -- Formats the buffer on :w using per-filetype formatters.
+                -- Requires formatter CLIs: stylua, jq, yamlfmt, prettier, shfmt, sqlfmt.
+                -- https://github.com/stevearc/conform.nvim
+                ---------------------------------------------------------------------------
+                {
+                    "stevearc/conform.nvim",
+                    event = "BufWritePre",
+                    config = function()
+                        require("conform").setup({
+                            formatters_by_ft = {
+                                lua = { "stylua" },
+                                json = { "jq" },
+                                yaml = { "yamlfmt" },
+                                markdown = { "prettier" },
+                                sh = { "shfmt" },
+                                sql = { "sqlfmt" },
+                            },
+                            format_on_save = { timeout_ms = 500 },
+                        })
+                    end,
+                },
+
+                ---------------------------------------------------------------------------
+                -- Diagnostics list
+                -- Shows all LSP diagnostics in a filterable list. <leader>xx for project,
+                -- <leader>xw for current buffer. Navigate with j/k, Enter jumps to location.
+                -- https://github.com/folke/trouble.nvim
+                ---------------------------------------------------------------------------
+                {
+                    "folke/trouble.nvim",
+                    keys = {
+                        { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (all)" },
+                        { "<leader>xw", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Diagnostics (buffer)" },
+                    },
+                },
+
+                ---------------------------------------------------------------------------
+                -- Auto-toggle relative numbers
+                -- Switches to absolute numbers in insert mode, back to relative in normal.
+                -- Small quality-of-life: relnumber is useless while typing.
+                -- https://github.com/sitiom/nvim-numbertoggle
+                ---------------------------------------------------------------------------
+                {
+                    "sitiom/nvim-numbertoggle",
+                    lazy = false,
                 },
             }

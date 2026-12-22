@@ -81,6 +81,7 @@ return {
                     "sql",
                     "vim",
                     "lua",
+                    "java",
                 },
                 highlight = { enable = true },
                 indent = { enable = true },
@@ -614,6 +615,28 @@ return {
                 },
 
                 ---------------------------------------------------------------------------
+                -- intellij-lsp.nvim — JetBrains IntelliJ LSP server for Java/Kotlin
+                -- Replaces jdtls. Downloads intellij-server bundle on first start.
+                -- Requires EULA acceptance (30-day trial, then IntelliJ IDEA Ultimate license).
+                -- https://github.com/JetBrains/intellij-lsp.nvim
+                ---------------------------------------------------------------------------
+                {
+                    'JetBrains/intellij-lsp.nvim',
+                    dependencies = { 'mfussenegger/nvim-dap' },
+                    ---@module 'intellij-lsp'
+                    ---@type IntellijLspConfig
+                    opts = {
+                        completion = false,
+                        build_tool = 'maven',
+                        decompiler = true,
+                        run = true,
+                        test = true,
+                        debug = true,
+                        keymaps = { prefix = '<localleader>' },
+                    },
+                },
+
+                ---------------------------------------------------------------------------
                 -- nvim-lspconfig — LSP client configuration
                 -- Configures LSP keymaps and capabilities for completion via blink.cmp.
                 -- Servers are managed by Mason + mason-lspconfig (auto-installs above).
@@ -643,6 +666,7 @@ return {
                                 map("n", "<leader>e", vim.diagnostic.open_float, "Show diagnostic")
                             end,
                         })
+
                     end,
                 },
 

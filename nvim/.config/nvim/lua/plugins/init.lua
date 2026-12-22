@@ -28,6 +28,33 @@ return {
     },
 
     ---------------------------------------------------------------------------
+    -- mini.nvim — library of optional Lua modules
+    -- Commenting, indent guides, icons, and more — install only what you use.
+    -- https://github.com/echasnovski/mini.nvim
+    -- :help mini.nvim
+    ---------------------------------------------------------------------------
+    {
+        "echasnovski/mini.nvim",
+        version = "*",
+        config = function()
+            -- mini.comment: gcc/gc to toggle comments (Normal/Visual)
+            require("mini.comment").setup({
+                options = { custom_commentstring = function()
+                    return vim.bo.commentstring
+                end },
+            })
+
+            -- mini.indentscope: vertical guides at each indent level
+            require("mini.indentscope").setup({
+                draw = { animation = require("mini.indentscope").gen_animation.none() },
+            })
+
+            -- mini.icons: filetype icons (used by nvim-tree, lualine, etc.)
+            require("mini.icons").setup()
+        end,
+    },
+
+    ---------------------------------------------------------------------------
     -- Treesitter
     -- Replaces regex-based syntax highlighting (slow, fragile) with a parser
     -- that understands the syntax tree. Also handles indentation based on AST.
@@ -687,6 +714,23 @@ return {
                         { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (all)" },
                         { "<leader>xw", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Diagnostics (buffer)" },
                     },
+                },
+
+                ---------------------------------------------------------------------------
+                -- which-key — show available keymaps after pressing <leader>
+                -- Displays a popup with all <leader>X mappings and their descriptions.
+                -- https://github.com/folke/which-key.nvim
+                -- :help which-key
+                ---------------------------------------------------------------------------
+                {
+                    "folke/which-key.nvim",
+                    event = "VeryLazy",
+                    config = function()
+                        require("which-key").setup({
+                            preset = "helix",
+                            delay = vim.o.timeoutlen,
+                        })
+                    end,
                 },
 
                 ---------------------------------------------------------------------------

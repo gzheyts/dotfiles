@@ -110,6 +110,12 @@ return {
                         component_separators = { left = "", right = "" },
                         section_separators = { left = "", right = "" },
                     },
+                    sections = {
+                        lualine_z = {
+                            "location",
+                            function() return require("opencode").statusline() end,
+                        },
+                    },
                 }
             end
 
@@ -122,6 +128,33 @@ return {
                     end)
                 end,
             })
+        end,
+    },
+
+    ---------------------------------------------------------------------------
+    -- OpenCode
+    -- Mention, quickfix, reload, and statusline for the OpenCode TUI.
+    -- nvim + opencode must share the same cwd for the IDE lock to reach the TUI.
+    -- https://github.com/nickjvandyke/opencode.nvim
+    -- :help opencode.nvim
+    ---------------------------------------------------------------------------
+    {
+        "nickjvandyke/opencode.nvim",
+        event = "VeryLazy",
+        config = function()
+            vim.g.opencode_opts = {}
+            -- <leader>o* — namespace «opencode»; bare ',' уже ждёт timeoutlen (~50 leader-мапов).
+            -- Вторые клавиши — только не-motion: o (строка), f (файл; жертва — <leader>o+f{char}).
+            vim.keymap.set("n", "<leader>oo", function() return require("opencode").operator() .. "_" end,
+                { desc = "Mention line to OpenCode",   expr = true })
+            vim.keymap.set({ "n", "x" }, "<leader>o", function() return require("opencode").operator() end,
+                { desc = "Mention motion to OpenCode", expr = true })
+            vim.keymap.set("n", "<leader>of", function()
+                local path = vim.api.nvim_buf_get_name(0)
+                if path ~= "" then
+                    require("opencode").mention(path)
+                end
+            end, { desc = "Mention current file to OpenCode" })
         end,
     },
 

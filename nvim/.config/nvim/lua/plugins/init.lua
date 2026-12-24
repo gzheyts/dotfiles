@@ -215,6 +215,8 @@ return {
                     { "<leader>fc", "<cmd>FzfLua command_history<cr>", desc = "Command history" },
                     { "<leader>fw", "<cmd>FzfLua windows<cr>", desc = "Windows" },
                     { "<leader>fm", "<cmd>FzfLua oldfiles<cr>", desc = "Recent files" },
+                    { "<leader>fg", "<cmd>FzfLua live_grep<cr>", desc = "Grep (live)" },
+                    { "<leader>fG", "<cmd>FzfLua grep<cr>", desc = "Grep (project)" },
                 },
                 config = function()
                     local fzf_cmd = "rg --files --hidden --follow --glob '!.git/*'"

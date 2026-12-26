@@ -1,14 +1,23 @@
-export LESS_TERMCAP_mb=$(tput bold; tput setaf 2) # green
-export LESS_TERMCAP_md=$(tput bold; tput setaf 6) # cyan
-export LESS_TERMCAP_me=$(tput sgr0)
-export LESS_TERMCAP_so=$(tput bold; tput setaf 3; tput setab 4) # yellow on blue
-export LESS_TERMCAP_se=$(tput rmso; tput sgr0)
-export LESS_TERMCAP_us=$(tput smul; tput bold; tput setaf 7) # white
-export LESS_TERMCAP_ue=$(tput rmul; tput sgr0)
-export LESS_TERMCAP_mr=$(tput rev)
-export LESS_TERMCAP_mh=$(tput dim)
+# less / man page colors — zsh-native, minimal forks.
+#
+# `$terminfo[...]` (zero fork) covers the attribute caps; `echoti` (zsh builtin,
+# not the external `tput`) handles the parameterized color caps. Both are
+# silent and empty when a terminal lacks a capability, matching `tput` exactly
+# while avoiding ~14 `tput` fork+exec per shell start.
 
-export LESS_TERMCAP_ZN=$(tput ssubm)
-export LESS_TERMCAP_ZV=$(tput rsubm)
-export LESS_TERMCAP_ZO=$(tput ssupm)
-export LESS_TERMCAP_ZW=$(tput rsupm)
+zmodload zsh/terminfo
+
+export LESS_TERMCAP_mb="$terminfo[bold]$(echoti setaf 2 2>/dev/null)"                  # green
+export LESS_TERMCAP_md="$terminfo[bold]$(echoti setaf 6 2>/dev/null)"                  # cyan
+export LESS_TERMCAP_me="$terminfo[sgr0]"
+export LESS_TERMCAP_so="$terminfo[bold]$(echoti setaf 3 2>/dev/null)$(echoti setab 4 2>/dev/null)"  # yellow on blue
+export LESS_TERMCAP_se="$terminfo[rmso]$terminfo[sgr0]"
+export LESS_TERMCAP_us="$terminfo[smul]$terminfo[bold]$(echoti setaf 7 2>/dev/null)"   # white
+export LESS_TERMCAP_ue="$terminfo[rmul]$terminfo[sgr0]"
+export LESS_TERMCAP_mr="$terminfo[rev]"
+export LESS_TERMCAP_mh="$terminfo[dim]"
+
+export LESS_TERMCAP_ZN="$terminfo[ssubm]"
+export LESS_TERMCAP_ZV="$terminfo[rsubm]"
+export LESS_TERMCAP_ZO="$terminfo[ssupm]"
+export LESS_TERMCAP_ZW="$terminfo[rsupm]"

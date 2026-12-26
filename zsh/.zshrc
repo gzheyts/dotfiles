@@ -9,44 +9,42 @@ ENABLE_CORRECTION="true"
 export ZSHZ_CASE=smart
 
 plugins=(
-	command-not-found
-        zsh-autosuggestions
-	cp
-	docker
-	docker-compose
-	extract
-	git
-	httpie
-	jump
-	last-working-dir
-	mvn
-	rsync
-	systemd
-	vi-mode
-	vundle
-        colored-man-pages
-        compleat
-        fzf
-        gitignore
-        grc
-        helm
-        history
-        httpie
-        kubectl
-        minikube
-        sdk
-        snap
-        spring
-        svn
-        svn-fast-info
-        taskwarrior
-        timer
-        tmuxinator
-        ubuntu
-        vault
-        web-search
-        zoxide
+    command-not-found
+    zsh-autosuggestions
+    cp
+    docker
+    docker-compose
+    extract
+    git
+    httpie
+    jump
+    last-working-dir
+    mvn
+    rsync
+    systemd
+    vi-mode
+    vundle
+    colored-man-pages
+    compleat
+    fzf
+    gitignore
+    grc
+    history
+    kubectl
+    minikube
+    sdk
+    snap
+    taskwarrior
+    timer
+    tmuxinator
+    ubuntu
+    web-search
+    zoxide
 )
+
+# Skip compaudit (security audit of all fpath dirs) on every startup —
+# omz runs compinit without -C, this avoids ~30ms per launch.
+ZSH_COMPFIX=true
 
 source $ZSH/oh-my-zsh.sh
 

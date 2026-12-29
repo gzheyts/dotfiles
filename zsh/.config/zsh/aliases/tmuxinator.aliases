@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# tmuxinator
+alias tx='tmuxinator'
+alias txh='tmuxinator help'
+
+# --- transcribed from oh-my-zsh plugins/tmuxinator on 2026-12-30 (txl 4x, txs 2x, txo 1x) ---
+alias txs='tmuxinator start'
+alias txo='tmuxinator open'
+alias txl='tmuxinator list'

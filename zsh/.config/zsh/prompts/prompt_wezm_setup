@@ -1,0 +1,14 @@
+# Native prompt: transcribed from oh-my-zsh wezm theme on 2026-12-30
+prompt_wezm_setup() {
+  autoload -Uz add-zsh-hook vcs_info
+  add-zsh-hook precmd vcs_info
+
+  zstyle ':vcs_info:*' enable git
+  zstyle ':vcs_info:*' check-for-changes true
+  zstyle ':vcs_info:*' formats '(%b)%u'
+  zstyle ':vcs_info:*' unstagedstr '⚡'
+
+  PS1='${vcs_info_msg_0_}%(?,,%F{white}[%?]%f )%F{yellow}%#%f '
+  RPS1='%F{green}%~%f'
+}
+prompt_wezm_setup "$@"

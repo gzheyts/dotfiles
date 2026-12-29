@@ -1,0 +1,6 @@
+#!/bin/sh
+
+# --- transcribed from oh-my-zsh plugins/docker on 2026-12-30 ------------
+# subset: datamined from ~/.zsh_history (drm! 80×, dps 1×)
+alias dps='docker ps'
+alias 'drm!'='docker container rm -f'

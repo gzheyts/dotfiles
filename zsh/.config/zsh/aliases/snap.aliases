@@ -1,0 +1,8 @@
+#!/bin/sh
+
+# snap aliases (transcribed from oh-my-zsh plugins/snap on 2026-12-30;
+# subset: sv/sr/sd/sref used in history)
+alias sv='snap version'
+alias sr='snap remove'
+alias sd='snap disable'
+alias sref='snap refresh'

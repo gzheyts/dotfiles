@@ -1,0 +1,20 @@
+# Native prompt: transcribed from oh-my-zsh nicoulaj theme on 2026-12-30
+# One line; vcs_info (repo-root-relative path) on the left, branch on the right.
+prompt_nicoulaj_setup() {
+  PROMPT_PATH_MAX_LENGTH=${PROMPT_PATH_MAX_LENGTH:-30}
+
+  autoload -Uz add-zsh-hook vcs_info
+  add-zsh-hook precmd vcs_info
+
+  zstyle ':vcs_info:*' enable hg bzr git
+  zstyle ':vcs_info:*:*' check-for-changes true
+  zstyle ':vcs_info:*:*' unstagedstr '!'
+  zstyle ':vcs_info:*:*' stagedstr '+'
+  zstyle ':vcs_info:*:*' actionformats "%S" "%r/%s/%b %u%c (%a)"
+  zstyle ':vcs_info:*:*' formats "%S" "%r/%s/%b %u%c"
+  zstyle ':vcs_info:*:*' nvcsformats "%~" ""
+
+  PS1="%(0?.%F{071}.%F{124})${SSH_TTY:+[%n@%m]}%B%${PROMPT_PATH_MAX_LENGTH}<..<"'${vcs_info_msg_0_%%.}'"%<<%(!.❯❯❯.❯)%b%f "
+  RPS1="%F{242}"'${vcs_info_msg_1_}'"%f"
+}
+prompt_nicoulaj_setup "$@"

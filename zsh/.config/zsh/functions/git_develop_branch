@@ -1,0 +1,15 @@
+# transcribed from oh-my-zsh plugins/git (git.plugin.zsh) on 2026-12-30
+# used by: alias gcd='git checkout $(git_develop_branch)'
+function git_develop_branch() {
+  command git rev-parse --git-dir &>/dev/null || return
+  local branch
+  for branch in dev devel develop development; do
+    if command git show-ref -q --verify refs/heads/$branch; then
+      echo $branch
+      return 0
+    fi
+  done
+
+  echo develop
+  return 1
+}

@@ -1,0 +1,9 @@
+#!/bin/sh
+
+
+# k8s
+alias m='minikube'
+alias mk='minikube kubectl -- '
+
+# --- transcribed from oh-my-zsh plugins/kubectl on 2026-12-30 (used 145×) ---
+alias k='kubectl'

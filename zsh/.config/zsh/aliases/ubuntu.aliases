@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# --- transcribed from oh-my-zsh plugins/ubuntu on 2026-12-30 -------------
+# subset: datamined from ~/.zsh_history (agi 183×, agp 65×, acs 99×, …)
+# ($APT detection preserved verbatim: apt-fast present on this machine)
+if (( $+commands[apt-fast] )); then
+  APT=apt-fast
+elif (( $+commands[apt] )); then
+  APT=apt
+elif (( $+commands[apt-get] )); then
+  APT=apt-get
+fi
+
+alias acs='apt-cache search'
+alias agi="sudo $APT install"
+alias agp="sudo $APT purge"
+alias agu="sudo $APT update"
+alias agug="sudo $APT upgrade"
+alias agar="sudo $APT autoremove"

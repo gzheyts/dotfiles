@@ -1,0 +1,6 @@
+#!/bin/sh
+
+# taskwarrior alias (transcribed from oh-my-zsh plugins/taskwarrior on 2026-12-30;
+# used 93× in history)
+alias t='task'
+compdef _task t=task

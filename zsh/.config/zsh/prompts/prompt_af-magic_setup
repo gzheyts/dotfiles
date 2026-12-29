@@ -1,0 +1,16 @@
+# Native prompt: transcribed from oh-my-zsh af-magic theme on 2026-12-30
+prompt_af-magic_setup() {
+  autoload -Uz add-zsh-hook vcs_info
+  add-zsh-hook precmd vcs_info
+
+  zstyle ':vcs_info:*' enable git
+  zstyle ':vcs_info:*' check-for-changes true
+  zstyle ':vcs_info:*' formats '(%b%u%c)'
+  zstyle ':vcs_info:*' unstagedstr '*'
+  zstyle ':vcs_info:*' stagedstr '+'
+
+  PS1="%F{237}${(l:COLUMNS::-:)}%f
+%F{032}%~"'${vcs_info_msg_0_}'" %F{105}%(!.#.»,)%f "
+  RPS1="%(?..%F{red}%? ↵%f) %F{237}%n@%m%f"
+}
+prompt_af-magic_setup "$@"

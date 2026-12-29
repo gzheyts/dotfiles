@@ -1,0 +1,15 @@
+# Native prompt: transcribed from oh-my-zsh kennethreitz theme on 2026-12-30
+prompt_kennethreitz_setup() {
+  autoload -Uz add-zsh-hook vcs_info
+  add-zsh-hook precmd vcs_info
+
+  zstyle ':vcs_info:*' enable git
+  zstyle ':vcs_info:*' check-for-changes true
+  zstyle ':vcs_info:*' formats '(%b%u%c)'
+  zstyle ':vcs_info:*' unstagedstr '*'
+  zstyle ':vcs_info:*' stagedstr '+'
+
+  PS1='%F{green}%c ${vcs_info_msg_0_} %F{red}%(!.#.»,)%f '
+  RPS1='%F{blue}%~%f %(?..%F{red}%? ↵%f)'
+}
+prompt_kennethreitz_setup "$@"

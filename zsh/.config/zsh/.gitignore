@@ -1,4 +1,7 @@
 aliases/local.aliases
 config/local.config
 config/env.config
-plugins/zsh-autosuggestions
+
+# runtime caches (never commit)
+.zcompdump
+zcompdump-*

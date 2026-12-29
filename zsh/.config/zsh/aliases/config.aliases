@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # config
-alias zsh-config="nvim ~/.zshrc"
+alias zsh-config="nvim $ZDOTDIR/.zshrc"
 alias xresources-config="nvim ~/.Xresources"
 alias tmux-config="nvim ~/.tmux.conf"
 alias vim-config="nvim $XDG_CONFIG_HOME/vim/vimrc"
@@ -12,4 +12,4 @@ alias i3-config="nvim ~/.i3/config"
 alias xinit-config="nvim ~/.xinitrc"
 alias psql-config="nvim ~/.psqlrc"
 
-alias sz='source ~/.zshrc'
+alias sz='source $ZDOTDIR/.zshrc'

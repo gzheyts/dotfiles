@@ -4,7 +4,7 @@
 # Static completion script for Zsh (hand-written; keep in sync with `git-wt help`).
 # Architecture mirrors completions/_opencode: nested _git-wt_<cmd> + commands/specs.
 #
-# Loaded via ~/.zsh-custom/bootstrap.zsh (source completions/*).
+# Loaded via $ZDOTDIR/bootstrap.zsh (source completions/*).
 # Function name MUST match filename (_git-wt), same as _opencode / _agent.
 #
 

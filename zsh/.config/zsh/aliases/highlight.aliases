@@ -1,0 +1,5 @@
+#!/bin/sh
+
+# highlight — syntax highlight to the terminal; theme/tabwidth come from
+# config/highlight.config env vars. --force also colours unknown extensions.
+alias hi='highlight --force'
